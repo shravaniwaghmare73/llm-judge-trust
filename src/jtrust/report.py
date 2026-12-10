@@ -22,19 +22,26 @@ def tables(r: dict) -> str:
               f"| Picks the answer shown first (decisive calls) | {fmt(p['prefers_first_shown'])} |",
               f"| Picks the clearly longer answer: judge | {fmt(lb['judge_picks_longer'])} (n={lb['judge_n']}) |",
               f"| Picks the clearly longer answer: experts | {fmt(lb['experts_pick_longer'])} (n={lb['experts_n']}) |"]  # fmt: skip
+    d = r["decisive"]
+    lines += [f"\n## Where the experts named a winner ({d['comparisons']} comparisons)\n", "| | Share of comparisons | Error |", "|---|---|---|",
+              f"| Judge commits (same winner in both orders) | {fmt(d['judge_commits']['share'])} | {fmt(d['judge_commits']['error'])} |",
+              f"| Jury: Gemini commits and GPT-4 names the same winner | {fmt(d['jury_agrees']['share'])} | {fmt(d['jury_agrees']['error'])} |"]  # fmt: skip
     c = r["calibration"]
     lines += [f"\n## Calibration of stated confidence: ECE {c['ece_raw']:.3f} raw, {c['ece_isotonic']:.3f} after isotonic recalibration\n",
               "| Confidence | Comparisons | Mean confidence | Agrees with experts |", "|---|---|---|---|"]  # fmt: skip
     for b in c["reliability_raw"]:
         lines.append(f"| {b['bin']} | {b['n']} | {b['mean_confidence']:.2f} | {b['accuracy']:.1%} |")
-    lines += [f"\n## Selective evaluation (delta = {r['selective'][0]['delta']}, {r['selective'][0]['splits']} random calibration/test splits)\n",
-              "| Error target | Rule | Decided by judge | Error on those | Splits above target |", "|---|---|---|---|---|"]  # fmt: skip
-    for s in r["selective"]:
-        for rule, label in (("ltt", "guaranteed (Learn-then-Test)"), ("naive", "naive threshold")):
-            v = s[rule]
-            lines.append(
-                f"| {s['epsilon']:.0%} | {label} | {fmt(v['automated_share'])} | {fmt(v['error_on_automated'])} | {fmt(v['share_of_splits_above_eps'])} |"
-            )
+    sel = r["selective"]
+    first = next(iter(sel["policies"].values()))[0]
+    lines += [f"\n## Selective evaluation (delta = {sel['delta']}, {first['splits']} random calibration/test splits of {sel['comparisons']} comparisons)\n",
+              "| Trust signal | Error target | Rule | Decided by judge | Error on those | Splits above target |", "|---|---|---|---|---|---|"]  # fmt: skip
+    for policy, rows in sel["policies"].items():
+        for s_ in rows:
+            for rule, label in (("ltt", "guaranteed (Learn-then-Test)"), ("naive", "naive threshold")):
+                v = s_[rule]
+                lines.append(
+                    f"| {policy} | {s_['epsilon']:.0%} | {label} | {fmt(v['automated_share'])} | {fmt(v['error_on_automated'])} | {fmt(v['share_of_splits_above_eps'])} |"
+                )
     return "\n".join(lines) + "\n"
 
 
@@ -77,18 +84,14 @@ def plot(r: dict, out: Path = Path("docs")) -> None:
     b.set(xlim=(0, 1), ylim=(0, 1), xlabel="confidence", ylabel="share agreeing with experts", title="Calibration")
     b.legend(frameon=False, fontsize=8)
 
-    eps = [s["epsilon"] * 100 for s in r["selective"]]
-    for rule, color, label in (("ltt", "#1a73e8", "guaranteed"), ("naive", "#f29900", "naive")):
-        c.plot(eps, [s[rule]["automated_share"] * 100 for s in r["selective"]], "o-", color=color, label=f"{label}: share decided by judge")
-        c.plot(
-            eps,
-            [s[rule]["share_of_splits_above_eps"] * 100 for s in r["selective"]],
-            "s--",
-            color=color,
-            label=f"{label}: splits above target",
-        )
-    c.axhline(r["selective"][0]["delta"] * 100, color="#444", lw=1, ls=":")
-    c.set(xlabel="error target epsilon (%)", ylabel="%", title="Selective evaluation")
+    sel = r["selective"]
+    styles = {"stated confidence": "#9aa0a6", "two-judge jury (Gemini + GPT-4)": "#1a73e8"}
+    for policy, rows in sel["policies"].items():
+        eps = [x["epsilon"] * 100 for x in rows]
+        color = styles.get(policy, "#188038")
+        c.plot(eps, [x["ltt"]["automated_share"] * 100 for x in rows], "o-", color=color, label=f"{policy}: guaranteed")
+        c.plot(eps, [x["naive"]["automated_share"] * 100 for x in rows], "o:", color=color, alpha=0.7, label=f"{policy}: naive (unsafe)")
+    c.set(xlabel="error target epsilon (%)", ylabel="share decided by the judge (%)", title="How much can be automated")
     c.legend(frameon=False, fontsize=7)
     for ax in (a, b, c):
         ax.spines[["top", "right"]].set_visible(False)

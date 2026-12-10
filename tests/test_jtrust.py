@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from jtrust.analysis import agreement, clopper_pearson_upper, ece, human_human, ltt_threshold, position_bias, selective
+from jtrust.analysis import agreement, clopper_pearson_upper, ece, human_human, jury_score, ltt_threshold, position_bias, selective
 from jtrust.data import build_items, render, sample
 from jtrust.judge import Judge, combine, parse
 
@@ -137,7 +137,9 @@ def test_cli_end_to_end_with_resume(tmp_path, monkeypatch):
     rep = json.loads((tmp_path / "results/analysis.json").read_text())
     assert rep["comparisons"] == 60 and rep["agreement_with_experts"]["gpt-4 (MT-Bench paper's verdicts)"]["n"] == 60
     assert 0.4 < rep["position_bias"]["consistency"] < 1 and rep["length_bias"]["experts_pick_longer"] == 1.0
-    assert len(rep["selective"]) == 3 and (tmp_path / "docs/judge_trust.png").exists()
+    assert set(rep["selective"]["policies"]) == {"stated confidence", "two-judge jury (Gemini + GPT-4)"}
+    assert all(len(v) == 3 for v in rep["selective"]["policies"].values()) and (tmp_path / "docs/judge_trust.png").exists()
+    assert rep["decisive"]["comparisons"] > 0 and 0 <= rep["decisive"]["jury_agrees"]["share"] <= 1
     assert "Selective evaluation" in (tmp_path / "results/summary.md").read_text()
 
 
@@ -147,3 +149,8 @@ def test_judge_cache_avoids_repeat_calls(tmp_path):
     it = build_items(*rows(2))[0]
     first = j.compare(it, False)
     assert j.compare(it, False) == first and fake.calls == 1
+
+
+def test_jury_score():
+    assert jury_score("A", True, "A") == 1.0 and jury_score("A", True, "B") == 0.5
+    assert jury_score("A", False, "A") == 0.0 and jury_score("tie", True, "tie") == 0.0

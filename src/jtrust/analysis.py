@@ -156,13 +156,27 @@ def selective(conf, correct, eps: float, delta: float = 0.1, splits: int = 500, 
             ("naive", naive_threshold(conf[cal], correct[cal], eps)),
         ):
             acc = conf[te] >= t
-            res[name].append((acc.mean(), 1 - correct[te][acc].mean() if acc.any() else 0.0))
+            res[name].append((acc.mean(), acc.sum(), (1 - correct[te][acc]).sum()))
     out = {"epsilon": eps, "delta": delta, "splits": splits}
     for name, rows in res.items():
-        cov, err = np.array(rows).T
-        out[name] = {"automated_share": round(float(cov.mean()), 4), "error_on_automated": round(float(err.mean()), 4),
-                     "share_of_splits_above_eps": round(float(np.mean(err > eps)), 4)}  # fmt: skip
+        cov, n_acc, n_wrong = np.array(rows).T
+        err = np.divide(n_wrong, n_acc, out=np.zeros_like(n_wrong), where=n_acc > 0)
+        out[name] = {
+            "automated_share": round(float(cov.mean()), 4),
+            # pooled over splits: wrong automated decisions / automated decisions
+            "error_on_automated": round(float(n_wrong.sum() / n_acc.sum()), 4) if n_acc.sum() else None,
+            "share_of_splits_above_eps": round(float(np.mean(err > eps)), 4),
+            "splits_automating_nothing": round(float(np.mean(n_acc == 0)), 4),
+        }
     return out
+
+
+def jury_score(verdict: str, consistent: bool, other: str | None) -> float:
+    """1 when the judge gives a position-consistent winner and a second judge names the same winner,
+    0.5 when only the first judge commits, 0 when it does not."""
+    if verdict not in ("A", "B") or not consistent:
+        return 0.0
+    return 1.0 if other == verdict else 0.5
 
 
 def analyse(items: list[dict], rows: list[dict], epsilons=(0.1, 0.15, 0.2), delta: float = 0.1) -> dict:
@@ -173,38 +187,45 @@ def analyse(items: list[dict], rows: list[dict], epsilons=(0.1, 0.15, 0.2), delt
     gold = [it["human_majority"] for it in its]
     combined = [by[it["id"]]["combined"]["verdict"] for it in its]
     first = [by[it["id"]]["first"]["verdict"] for it in its]
-    conf = np.array([by[it["id"]]["combined"]["confidence"] for it in its])
-    correct = np.array([v == g for v, g in zip(combined, gold)], float)
-    with_gpt4 = [(it, by[it["id"]]) for it in its if it["gpt4_verdict"]]
+    with_gpt4 = [it for it in its if it["gpt4_verdict"]]
     rep = {
-        "comparisons": len(its),
-        "expert_votes": sum(len(it["human"]) for it in its),
-        "label_mix": dict(Counter(gold)),
+        "comparisons": len(its), "expert_votes": sum(len(it["human"]) for it in its), "label_mix": dict(Counter(gold)),
         "agreement_with_experts": {
-            "judge (both orders)": agreement(combined, gold),
-            "judge (single call)": agreement(first, gold),
-            "gpt-4 (MT-Bench paper's verdicts)": agreement(
-                [it["gpt4_verdict"] for it, _ in with_gpt4], [it["human_majority"] for it, _ in with_gpt4]
-            )
-            if with_gpt4
-            else None,
+            "Gemini judge (both orders)": agreement(combined, gold),
+            "Gemini judge (single call)": agreement(first, gold),
+            "gpt-4 (MT-Bench paper's verdicts)": agreement([it["gpt4_verdict"] for it in with_gpt4], [it["human_majority"] for it in with_gpt4]) if with_gpt4 else None,
         },
         "human_human": human_human(its),
-        "position_bias": position_bias(
-            [{"first": by[it["id"]]["first"]["verdict"], "second": by[it["id"]]["second"]["verdict"]} for it in its]
-        ),
+        "position_bias": position_bias([{"first": by[it["id"]]["first"]["verdict"], "second": by[it["id"]]["second"]["verdict"]} for it in its]),
         "length_bias": length_bias(its, {it["id"]: v for it, v in zip(its, combined)}),
-        "calibration": {"ece_raw": round(ece(conf, correct), 4), "reliability_raw": reliability(conf, correct)},
-        "selective": [selective(conf, correct, e, delta) for e in epsilons],
-        "cost": {
-            "calls": 2 * len(its),
-            "mean_seconds_per_call": round(float(np.mean([by[it["id"]][k]["seconds"] for it in its for k in ("first", "second")])), 2),
-            "mean_tokens_per_call": round(float(np.mean([by[it["id"]][k]["tokens"] for it in its for k in ("first", "second")]))),
-        },  # fmt: skip
-        "per_item": [
-            {"id": it["id"], "gold": g, "verdict": v, "confidence": round(float(c), 3)} for it, g, v, c in zip(its, gold, combined, conf)
-        ],
+        "cost": {"calls": 2 * len(its),
+                 "mean_seconds_per_call": round(float(np.mean([by[it["id"]][k]["seconds"] for it in its for k in ("first", "second")])), 2),
+                 "mean_tokens_per_call": round(float(np.mean([by[it["id"]][k]["tokens"] for it in its for k in ("first", "second")])))},
+    }  # fmt: skip
+
+    # Trust is measured where the experts named a winner: there "wrong" is unambiguous. Where the
+    # experts' majority is a tie, even two experts agree only about as often as chance allows.
+    dec = [it for it in its if it["human_majority"] in ("A", "B")]
+    verdict = [by[it["id"]]["combined"]["verdict"] for it in dec]
+    consistent = [by[it["id"]]["combined"]["consistent"] for it in dec]
+    correct = np.array([v == it["human_majority"] for v, it in zip(verdict, dec)], float)
+    policies = {
+        "stated confidence": np.array([by[it["id"]]["combined"]["confidence"] for it in dec]),
+        "two-judge jury (Gemini + GPT-4)": np.array([jury_score(v, c, it["gpt4_verdict"]) for v, c, it in zip(verdict, consistent, dec)]),
     }
+    conf = policies["stated confidence"]
     iso = cross_fitted_isotonic(conf, correct)
-    rep["calibration"].update({"ece_isotonic": round(ece(iso, correct), 4), "reliability_isotonic": reliability(iso, correct)})
+    committed = np.array([v in ("A", "B") and c for v, c in zip(verdict, consistent)])
+    jury = policies["two-judge jury (Gemini + GPT-4)"] == 1.0
+    rep["decisive"] = {
+        "comparisons": len(dec),
+        "judge_commits": {"share": round(float(committed.mean()), 4), "error": round(float(1 - correct[committed].mean()), 4)},
+        "jury_agrees": {"share": round(float(jury.mean()), 4), "error": round(float(1 - correct[jury].mean()), 4) if jury.any() else None},
+    }
+    rep["calibration"] = {"ece_raw": round(ece(conf, correct), 4), "reliability_raw": reliability(conf, correct),
+                          "ece_isotonic": round(ece(iso, correct), 4), "reliability_isotonic": reliability(iso, correct)}  # fmt: skip
+    rep["selective"] = {"comparisons": len(dec), "delta": delta,
+                        "policies": {name: [selective(score, correct, e, delta) for e in epsilons] for name, score in policies.items()}}  # fmt: skip
+    rep["per_item"] = [{"id": it["id"], "gold": it["human_majority"], "verdict": by[it["id"]]["combined"]["verdict"],
+                        "confidence": round(float(by[it["id"]]["combined"]["confidence"]), 3), "gpt4": it["gpt4_verdict"]} for it in its]  # fmt: skip
     return rep

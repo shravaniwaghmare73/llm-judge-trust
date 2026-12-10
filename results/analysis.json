@@ -1,0 +1,1479 @@
+{
+ "comparisons": 180,
+ "expert_votes": 325,
+ "label_mix": {
+  "B": 71,
+  "tie": 50,
+  "A": 59
+ },
+ "agreement_with_experts": {
+  "Gemini judge (both orders)": {
+   "n": 180,
+   "with_ties": 0.6167,
+   "without_ties": 0.8462,
+   "n_without_ties": 117,
+   "kappa": 0.4112
+  },
+  "Gemini judge (single call)": {
+   "n": 180,
+   "with_ties": 0.6278,
+   "without_ties": 0.8268,
+   "n_without_ties": 127,
+   "kappa": 0.4222
+  },
+  "gpt-4 (MT-Bench paper's verdicts)": {
+   "n": 180,
+   "with_ties": 0.6444,
+   "without_ties": 0.886,
+   "n_without_ties": 114,
+   "kappa": 0.4537
+  }
+ },
+ "human_human": {
+  "with_ties": 0.6195,
+  "without_ties": 0.8377,
+  "n_without_ties": 154,
+  "kappa": 0.3998,
+  "pairs": 226
+ },
+ "position_bias": {
+  "consistency": 0.8778,
+  "prefers_first_shown": 0.5015,
+  "decisive_calls": 343
+ },
+ "length_bias": {
+  "judge_picks_longer": 0.7031,
+  "judge_n": 128,
+  "experts_pick_longer": 0.7679,
+  "experts_n": 112
+ },
+ "cost": {
+  "calls": 360,
+  "mean_seconds_per_call": 5.07,
+  "mean_tokens_per_call": 944
+ },
+ "decisive": {
+  "comparisons": 130,
+  "judge_commits": {
+   "share": 0.9,
+   "error": 0.1538
+  },
+  "jury_agrees": {
+   "share": 0.7692,
+   "error": 0.09
+  }
+ },
+ "calibration": {
+  "ece_raw": 0.1221,
+  "reliability_raw": [
+   {
+    "bin": "0.0-0.2",
+    "n": 13,
+    "mean_confidence": 0.0,
+    "accuracy": 0.0
+   },
+   {
+    "bin": "0.8-1.0",
+    "n": 117,
+    "mean_confidence": 0.974,
+    "accuracy": 0.846
+   }
+  ],
+  "ece_isotonic": 0.0193,
+  "reliability_isotonic": [
+   {
+    "bin": "0.0-0.2",
+    "n": 13,
+    "mean_confidence": 0.0,
+    "accuracy": 0.0
+   },
+   {
+    "bin": "0.6-0.8",
+    "n": 10,
+    "mean_confidence": 0.756,
+    "accuracy": 0.9
+   },
+   {
+    "bin": "0.8-1.0",
+    "n": 107,
+    "mean_confidence": 0.851,
+    "accuracy": 0.841
+   }
+  ]
+ },
+ "selective": {
+  "comparisons": 130,
+  "delta": 0.1,
+  "policies": {
+   "stated confidence": [
+    {
+     "epsilon": 0.1,
+     "delta": 0.1,
+     "splits": 500,
+     "ltt": {
+      "automated_share": 0.0,
+      "error_on_automated": null,
+      "share_of_splits_above_eps": 0.0,
+      "splits_automating_nothing": 1.0
+     },
+     "naive": {
+      "automated_share": 0.0845,
+      "error_on_automated": 0.2193,
+      "share_of_splits_above_eps": 0.114,
+      "splits_automating_nothing": 0.886
+     }
+    },
+    {
+     "epsilon": 0.15,
+     "delta": 0.1,
+     "splits": 500,
+     "ltt": {
+      "automated_share": 0.0069,
+      "error_on_automated": 0.2366,
+      "share_of_splits_above_eps": 0.008,
+      "splits_automating_nothing": 0.992
+     },
+     "naive": {
+      "automated_share": 0.4766,
+      "error_on_automated": 0.18,
+      "share_of_splits_above_eps": 0.558,
+      "splits_automating_nothing": 0.442
+     }
+    },
+    {
+     "epsilon": 0.2,
+     "delta": 0.1,
+     "splits": 500,
+     "ltt": {
+      "automated_share": 0.0598,
+      "error_on_automated": 0.2198,
+      "share_of_splits_above_eps": 0.07,
+      "splits_automating_nothing": 0.922
+     },
+     "naive": {
+      "automated_share": 0.8701,
+      "error_on_automated": 0.1789,
+      "share_of_splits_above_eps": 0.19,
+      "splits_automating_nothing": 0.052
+     }
+    }
+   ],
+   "two-judge jury (Gemini + GPT-4)": [
+    {
+     "epsilon": 0.1,
+     "delta": 0.1,
+     "splits": 500,
+     "ltt": {
+      "automated_share": 0.0166,
+      "error_on_automated": 0.1519,
+      "share_of_splits_above_eps": 0.022,
+      "splits_automating_nothing": 0.978
+     },
+     "naive": {
+      "automated_share": 0.5044,
+      "error_on_automated": 0.1121,
+      "share_of_splits_above_eps": 0.324,
+      "splits_automating_nothing": 0.352
+     }
+    },
+    {
+     "epsilon": 0.15,
+     "delta": 0.1,
+     "splits": 500,
+     "ltt": {
+      "automated_share": 0.2237,
+      "error_on_automated": 0.1256,
+      "share_of_splits_above_eps": 0.018,
+      "splits_automating_nothing": 0.71
+     },
+     "naive": {
+      "automated_share": 0.8326,
+      "error_on_automated": 0.1283,
+      "share_of_splits_above_eps": 0.448,
+      "splits_automating_nothing": 0.004
+     }
+    },
+    {
+     "epsilon": 0.2,
+     "delta": 0.1,
+     "splits": 500,
+     "ltt": {
+      "automated_share": 0.6749,
+      "error_on_automated": 0.1168,
+      "share_of_splits_above_eps": 0.062,
+      "splits_automating_nothing": 0.158
+     },
+     "naive": {
+      "automated_share": 0.9147,
+      "error_on_automated": 0.1721,
+      "share_of_splits_above_eps": 0.19,
+      "splits_automating_nothing": 0.0
+     }
+    }
+   ]
+  }
+ },
+ "per_item": [
+  {
+   "id": "q116-claude-v1-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q108-llama-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.75,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q135-claude-v1-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q151-claude-v1-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q118-gpt-4-vs-vicuna-13b-v1.2-t1",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q145-claude-v1-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "A"
+  },
+  {
+   "id": "q98-claude-v1-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q160-gpt-3.5-turbo-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.9,
+   "gpt4": "B"
+  },
+  {
+   "id": "q120-llama-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q119-gpt-3.5-turbo-vs-gpt-4-t2",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q155-claude-v1-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.95,
+   "gpt4": "A"
+  },
+  {
+   "id": "q90-alpaca-13b-vs-claude-v1-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q111-claude-v1-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q118-claude-v1-vs-llama-13b-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q159-llama-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q111-gpt-3.5-turbo-vs-gpt-4-t2",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.75,
+   "gpt4": "B"
+  },
+  {
+   "id": "q84-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 0.9,
+   "gpt4": "B"
+  },
+  {
+   "id": "q132-gpt-4-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q135-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.975,
+   "gpt4": "A"
+  },
+  {
+   "id": "q155-gpt-3.5-turbo-vs-llama-13b-t2",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q96-gpt-4-vs-vicuna-13b-v1.2-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q109-claude-v1-vs-gpt-4-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q96-alpaca-13b-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q158-alpaca-13b-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q113-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q129-alpaca-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q130-gpt-3.5-turbo-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q105-alpaca-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q130-claude-v1-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q136-claude-v1-vs-llama-13b-t2",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q143-gpt-4-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q110-claude-v1-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q155-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.875,
+   "gpt4": "B"
+  },
+  {
+   "id": "q114-claude-v1-vs-gpt-3.5-turbo-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q124-alpaca-13b-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q91-gpt-4-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.725,
+   "gpt4": "B"
+  },
+  {
+   "id": "q160-claude-v1-vs-gpt-3.5-turbo-t1",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q134-gpt-4-vs-vicuna-13b-v1.2-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q103-claude-v1-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q91-alpaca-13b-vs-claude-v1-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q157-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q95-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "B"
+  },
+  {
+   "id": "q136-gpt-3.5-turbo-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q149-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q127-alpaca-13b-vs-claude-v1-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q148-alpaca-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "A",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q138-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q108-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q125-alpaca-13b-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q143-alpaca-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "A",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q83-claude-v1-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q139-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "A",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q131-alpaca-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q117-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q125-claude-v1-vs-gpt-4-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q89-claude-v1-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q133-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q100-claude-v1-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q117-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q156-alpaca-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "B"
+  },
+  {
+   "id": "q120-alpaca-13b-vs-claude-v1-t2",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q91-claude-v1-vs-gpt-3.5-turbo-t2",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "A"
+  },
+  {
+   "id": "q153-claude-v1-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.975,
+   "gpt4": "A"
+  },
+  {
+   "id": "q126-gpt-4-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q143-alpaca-13b-vs-claude-v1-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q133-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q95-claude-v1-vs-vicuna-13b-v1.2-t2",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.95,
+   "gpt4": "A"
+  },
+  {
+   "id": "q126-llama-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q117-gpt-3.5-turbo-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q134-alpaca-13b-vs-claude-v1-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q81-claude-v1-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.975,
+   "gpt4": "A"
+  },
+  {
+   "id": "q157-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.9,
+   "gpt4": "B"
+  },
+  {
+   "id": "q104-alpaca-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q144-alpaca-13b-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q119-claude-v1-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q130-gpt-3.5-turbo-vs-gpt-4-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q122-gpt-3.5-turbo-vs-gpt-4-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.9,
+   "gpt4": "B"
+  },
+  {
+   "id": "q85-alpaca-13b-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q103-claude-v1-vs-vicuna-13b-v1.2-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "A"
+  },
+  {
+   "id": "q122-claude-v1-vs-gpt-4-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q111-gpt-4-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q90-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q149-alpaca-13b-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q118-claude-v1-vs-gpt-4-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q146-gpt-4-vs-vicuna-13b-v1.2-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.9,
+   "gpt4": "A"
+  },
+  {
+   "id": "q100-alpaca-13b-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q135-alpaca-13b-vs-claude-v1-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q130-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q157-gpt-3.5-turbo-vs-llama-13b-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.9,
+   "gpt4": "A"
+  },
+  {
+   "id": "q94-alpaca-13b-vs-claude-v1-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q153-claude-v1-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "A"
+  },
+  {
+   "id": "q113-gpt-3.5-turbo-vs-gpt-4-t2",
+   "gold": "A",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q125-gpt-4-vs-llama-13b-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q100-llama-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q145-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "B"
+  },
+  {
+   "id": "q130-alpaca-13b-vs-gpt-4-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "B"
+  },
+  {
+   "id": "q99-claude-v1-vs-vicuna-13b-v1.2-t2",
+   "gold": "A",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q82-claude-v1-vs-gpt-3.5-turbo-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.975,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q115-claude-v1-vs-llama-13b-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q128-gpt-3.5-turbo-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q151-gpt-3.5-turbo-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q143-alpaca-13b-vs-claude-v1-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q95-gpt-4-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q97-alpaca-13b-vs-llama-13b-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.8,
+   "gpt4": "B"
+  },
+  {
+   "id": "q117-llama-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q119-claude-v1-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q144-claude-v1-vs-vicuna-13b-v1.2-t1",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q115-claude-v1-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q142-alpaca-13b-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q100-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t2",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "A"
+  },
+  {
+   "id": "q127-llama-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q110-gpt-4-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q90-gpt-4-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q90-claude-v1-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q143-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q101-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q109-claude-v1-vs-gpt-4-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q96-claude-v1-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.95,
+   "gpt4": "A"
+  },
+  {
+   "id": "q95-gpt-4-vs-vicuna-13b-v1.2-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q159-gpt-4-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q127-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q144-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q137-claude-v1-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q141-gpt-4-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q86-claude-v1-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q84-alpaca-13b-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.975,
+   "gpt4": "A"
+  },
+  {
+   "id": "q146-alpaca-13b-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q103-alpaca-13b-vs-claude-v1-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q124-gpt-3.5-turbo-vs-gpt-4-t2",
+   "gold": "A",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q132-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.95,
+   "gpt4": "A"
+  },
+  {
+   "id": "q134-alpaca-13b-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q86-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "B"
+  },
+  {
+   "id": "q88-claude-v1-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q116-alpaca-13b-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q97-llama-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q159-claude-v1-vs-vicuna-13b-v1.2-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.9,
+   "gpt4": "A"
+  },
+  {
+   "id": "q91-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q152-alpaca-13b-vs-claude-v1-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q106-alpaca-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q146-gpt-4-vs-vicuna-13b-v1.2-t2",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "A"
+  },
+  {
+   "id": "q148-gpt-3.5-turbo-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q149-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q128-claude-v1-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q116-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t2",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q118-gpt-3.5-turbo-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q144-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q152-gpt-4-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q118-alpaca-13b-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q98-gpt-4-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.9,
+   "gpt4": "B"
+  },
+  {
+   "id": "q86-gpt-3.5-turbo-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q149-gpt-3.5-turbo-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q147-alpaca-13b-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "B"
+  },
+  {
+   "id": "q126-claude-v1-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q145-alpaca-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q140-alpaca-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.95,
+   "gpt4": "B"
+  },
+  {
+   "id": "q160-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.925,
+   "gpt4": "B"
+  },
+  {
+   "id": "q143-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "B"
+  },
+  {
+   "id": "q96-alpaca-13b-vs-gpt-3.5-turbo-t2",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q101-gpt-3.5-turbo-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q149-gpt-3.5-turbo-vs-gpt-4-t1",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q90-gpt-3.5-turbo-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q112-alpaca-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q84-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t2",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q160-llama-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q137-claude-v1-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q158-alpaca-13b-vs-gpt-4-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 0.975,
+   "gpt4": "B"
+  },
+  {
+   "id": "q132-gpt-3.5-turbo-vs-llama-13b-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q138-claude-v1-vs-llama-13b-t1",
+   "gold": "B",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q157-llama-13b-vs-vicuna-13b-v1.2-t2",
+   "gold": "B",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q111-alpaca-13b-vs-llama-13b-t2",
+   "gold": "tie",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q157-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.85,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q142-gpt-4-vs-llama-13b-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "A"
+  },
+  {
+   "id": "q88-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t1",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.9,
+   "gpt4": "A"
+  },
+  {
+   "id": "q97-claude-v1-vs-vicuna-13b-v1.2-t2",
+   "gold": "A",
+   "verdict": "A",
+   "confidence": 0.925,
+   "gpt4": "A"
+  },
+  {
+   "id": "q157-alpaca-13b-vs-llama-13b-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.9,
+   "gpt4": "B"
+  },
+  {
+   "id": "q93-alpaca-13b-vs-gpt-3.5-turbo-t1",
+   "gold": "A",
+   "verdict": "B",
+   "confidence": 1.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q82-claude-v1-vs-gpt-4-t1",
+   "gold": "A",
+   "verdict": "tie",
+   "confidence": 0.0,
+   "gpt4": "B"
+  },
+  {
+   "id": "q123-alpaca-13b-vs-llama-13b-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 1.0,
+   "gpt4": "tie"
+  },
+  {
+   "id": "q152-alpaca-13b-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "B",
+   "confidence": 0.85,
+   "gpt4": "B"
+  },
+  {
+   "id": "q122-gpt-3.5-turbo-vs-vicuna-13b-v1.2-t1",
+   "gold": "tie",
+   "verdict": "A",
+   "confidence": 0.9,
+   "gpt4": "A"
+  }
+ ],
+ "model": "gemini-3.5-flash-lite"
+}
